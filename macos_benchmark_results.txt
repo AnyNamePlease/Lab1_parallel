@@ -1,0 +1,113 @@
+============================================================
+1. SYSTEM & COMPILER INFO (macOS)
+============================================================
+ProductName:		macOS
+ProductVersion:		27.0.1
+BuildVersion:		26A434
+---
+Apple clang version 21.0.0 (clang-2100.4.1.1)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+---
+CPU Brand: Apple M1
+Logical CPUs (hw.ncpu): 8
+Physical CPUs (hw.physicalcpu): 8
+P-cores (perflevel0): 4
+E-cores (perflevel1): 4
+awk: syntax error at source line 1
+ context is
+	BEGIN >>>  printf <<<  "%.1f"
+awk: bailing out at source line 1
+awk: syntax error at source line 1
+ context is
+	BEGIN  >>>  17179869184 <<<  / (1024^3)
+awk: bailing out at source line 1
+RAM (GB):  RAM (GB): 
+
+============================================================
+2. COMPILATION
+============================================================
+Compiled all 3 programs successfully.
+
+============================================================
+3. GENERATING N-BODY INPUTS (N = 256, 512, 1024, 2048)
+============================================================
+Generated input files in bench_inputs/.
+
+============================================================
+4. TASK 2 BENCHMARKS (N-Body, 5 runs each, tend=0.5, dt=0.01)
+============================================================
+--- 4A. Thread scaling (N=1024, Euler: Newton3 vs No-Newton3) ---
+N=1024 T=1 euler newton3=1                       | avg=0.055864 s | min=0.052466 s
+N=1024 T=1 euler newton3=0                       | avg=0.081756 s | min=0.081368 s
+N=1024 T=2 euler newton3=1                       | avg=0.028741 s | min=0.028575 s
+N=1024 T=2 euler newton3=0                       | avg=0.043665 s | min=0.043524 s
+N=1024 T=4 euler newton3=1                       | avg=0.016671 s | min=0.016242 s
+N=1024 T=4 euler newton3=0                       | avg=0.024416 s | min=0.023596 s
+N=1024 T=8 euler newton3=1                       | avg=0.017071 s | min=0.016356 s
+N=1024 T=8 euler newton3=0                       | avg=0.025250 s | min=0.024737 s
+--- 4B. Problem size N & Integrator (T=4: Euler vs Verlet, Newton3 vs No-Newton3) ---
+N=256 T=4 euler  newton3=1                       | avg=0.002659 s | min=0.002504 s
+N=256 T=4 euler  newton3=0                       | avg=0.002997 s | min=0.002839 s
+N=256 T=4 verlet newton3=1                       | avg=0.002881 s | min=0.002668 s
+N=256 T=4 verlet newton3=0                       | avg=0.003349 s | min=0.002986 s
+N=512 T=4 euler  newton3=1                       | avg=0.005932 s | min=0.005288 s
+N=512 T=4 euler  newton3=0                       | avg=0.007334 s | min=0.007002 s
+N=512 T=4 verlet newton3=1                       | avg=0.005890 s | min=0.005495 s
+N=512 T=4 verlet newton3=0                       | avg=0.007837 s | min=0.007461 s
+N=1024 T=4 euler  newton3=1                      | avg=0.016622 s | min=0.016386 s
+N=1024 T=4 euler  newton3=0                      | avg=0.024389 s | min=0.023638 s
+N=1024 T=4 verlet newton3=1                      | avg=0.017134 s | min=0.016585 s
+N=1024 T=4 verlet newton3=0                      | avg=0.025656 s | min=0.024703 s
+N=2048 T=4 euler  newton3=1                      | avg=0.067394 s | min=0.060032 s
+N=2048 T=4 euler  newton3=0                      | avg=0.101400 s | min=0.090645 s
+N=2048 T=4 verlet newton3=1                      | avg=0.062755 s | min=0.062055 s
+N=2048 T=4 verlet newton3=0                      | avg=0.095486 s | min=0.094745 s
+
+============================================================
+5. TASK 3 BENCHMARKS (Linked List, 5 runs each, init=1000, ops=100000)
+============================================================
+--- Mix: read_heavy (Member=0.999, Insert=0.0005) ---
+read_heavy T=1 my_rwlock                             | avg=0.003624 s | min=0.002444 s
+read_heavy T=1 pthread_rwlock                        | avg=0.001366 s | min=0.001260 s
+read_heavy T=1 mutex                                 | avg=0.000932 s | min=0.000920 s
+read_heavy T=2 my_rwlock                             | avg=0.002983 s | min=0.002936 s
+read_heavy T=2 pthread_rwlock                        | avg=0.003339 s | min=0.002592 s
+read_heavy T=2 mutex                                 | avg=0.001454 s | min=0.001411 s
+read_heavy T=4 my_rwlock                             | avg=0.004922 s | min=0.004708 s
+read_heavy T=4 pthread_rwlock                        | avg=0.004588 s | min=0.003965 s
+read_heavy T=4 mutex                                 | avg=0.003033 s | min=0.002748 s
+read_heavy T=8 my_rwlock                             | avg=0.007791 s | min=0.007364 s
+read_heavy T=8 pthread_rwlock                        | avg=0.026705 s | min=0.024892 s
+read_heavy T=8 mutex                                 | avg=0.003367 s | min=0.003072 s
+--- Mix: balanced (Member=0.80, Insert=0.10) ---
+balanced T=1 my_rwlock                               | avg=0.077887 s | min=0.075404 s
+balanced T=1 pthread_rwlock                          | avg=0.078367 s | min=0.075462 s
+balanced T=1 mutex                                   | avg=0.076583 s | min=0.074582 s
+balanced T=2 my_rwlock                               | avg=0.083914 s | min=0.076508 s
+balanced T=2 pthread_rwlock                          | avg=0.163495 s | min=0.157686 s
+balanced T=2 mutex                                   | avg=0.085350 s | min=0.083851 s
+balanced T=4 my_rwlock                               | avg=0.099937 s | min=0.092316 s
+balanced T=4 pthread_rwlock                          | avg=0.196601 s | min=0.194650 s
+balanced T=4 mutex                                   | avg=0.099295 s | min=0.091692 s
+balanced T=8 my_rwlock                               | avg=0.192713 s | min=0.182390 s
+balanced T=8 pthread_rwlock                          | avg=0.266469 s | min=0.257210 s
+balanced T=8 mutex                                   | avg=0.181082 s | min=0.168533 s
+--- Mix: write_heavy (Member=0.50, Insert=0.25) ---
+write_heavy T=1 my_rwlock                            | avg=0.813661 s | min=0.793317 s
+write_heavy T=1 pthread_rwlock                       | avg=0.800067 s | min=0.781923 s
+write_heavy T=1 mutex                                | avg=0.788639 s | min=0.765646 s
+write_heavy T=2 my_rwlock                            | avg=0.856052 s | min=0.824353 s
+write_heavy T=2 pthread_rwlock                       | avg=1.031475 s | min=1.023902 s
+write_heavy T=2 mutex                                | avg=0.859528 s | min=0.818316 s
+write_heavy T=4 my_rwlock                            | avg=0.926626 s | min=0.914019 s
+write_heavy T=4 pthread_rwlock                       | avg=1.043789 s | min=1.021975 s
+write_heavy T=4 mutex                                | avg=0.918674 s | min=0.880635 s
+write_heavy T=8 my_rwlock                            | avg=1.122578 s | min=1.090858 s
+write_heavy T=8 pthread_rwlock                       | avg=1.087750 s | min=1.073374 s
+write_heavy T=8 mutex                                | avg=1.029566 s | min=0.999824 s
+
+============================================================
+DONE! Results saved to macos_benchmark_results.txt
+============================================================
