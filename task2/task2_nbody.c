@@ -19,7 +19,7 @@ typedef struct {
     double vx, vy, vz;
 } Body;
 
-/* Portable barrier for macOS (Apple libc has no pthread_barrier_t) */
+/* Barrier for macOS (Apple libc has no pthread_barrier_t) */
 typedef struct {
     pthread_mutex_t mutex;
     pthread_cond_t cond;

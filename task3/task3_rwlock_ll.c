@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 
-/* ==================== Custom RWLock (Section 2.3.2) ==================== */
+
 typedef struct {
     pthread_mutex_t mutex;
     pthread_cond_t read_cond;
